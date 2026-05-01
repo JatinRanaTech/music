@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>For You, My Love 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose: #e8638c;
+            --blush: #f2a7c3;
+            --mauve: #c06b9a;
+            --plum: #7b3f6e;
+            --deep: #2d1b3d;
+            --gold: #f5c842;
+            --cream: #fff5f0;
+            --teal: #5bb8d4;
+            --lavender: #b39ddb;
+            --heart-bright: #ff2942;
+            --heart-mid: #d90429;
+            --heart-deep: #8b0000;
+            --heart-glow: rgba(217, 4, 41, 0.7);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Lato', sans-serif;
+            background: var(--deep);
+        }
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+        }
+        .login-wrap {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* ── GLASS CARD ── */
+        .login-card {
+            background: rgba(255, 255, 255, 0.025);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 28px;
+            padding: 48px 38px 40px;
+            width: 100%;
+            max-width: 390px;
+            box-shadow:
+                0 20px 70px rgba(0, 0, 0, 0.45),
+                0 0 0 1px rgba(255, 255, 255, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            animation: cardFloat 6s ease-in-out infinite;
+            position: relative;
+            overflow: visible;
+        }
+        /* subtle shimmer across the card surface */
+        .login-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            pointer-events: none;
+            background: radial-gradient(ellipse at 50% 0%,
+                    rgba(255, 255, 255, 0.06) 0%,
+                    transparent 70%);
+            z-index: 0;
+        }
+        .login-card>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes cardFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ── 3D CSS HEART (Login Card) ── */
+        .logo-heart-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .logo-heart {
+            position: relative;
+            width: 62px;
+            height: 56px;
+            animation: heartbeat 1.4s ease-in-out infinite;
+            filter: drop-shadow(0 6px 18px var(--heart-glow));
+        }
+        /* the two lobes & bottom V are built from ::before + ::after */
+        .logo-heart::before,
+        .logo-heart::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 31px;
+            height: 50px;
+            border-radius: 31px 31px 0 0;
+            background: linear-gradient(175deg,
+                    #ff5c72 0%,
+                    #ff2942 6%,
+                    #e31b3b 22%,
+                    #c4102b 48%,
+                    #8b0000 82%,
+                    #5c0000 100%);
+            box-shadow: inset 0 2px 6px rgba(255, 180, 190, 0.5),
+                inset 0 -4px 10px rgba(0, 0, 0, 0.4);
+        }
+        .logo-heart::before {
+            left: 0;
+            transform-origin: 100% 100%;
+            transform: rotate(45deg);
+        }
+        .logo-heart::after {
+            left: 31px;
+            transform-origin: 0 100%;
+            transform: rotate(-45deg);
+        }
+
+        /* subtle specular highlight on the heart */
+        .logo-heart .heart-shine {
+            position: absolute;
+            top: 5px;
+            left: 10px;
+            width: 18px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            z-index: 2;
+            pointer-events: none;
+            animation: shineShift 2.5s ease-in-out infinite;
+        }
+        @keyframes shineShift {
+            0%,
+            100% {
+                opacity: 0.7;
+                transform: translate(0, 0);
+            }
+            50% {
+                opacity: 0.35;
+                transform: translate(16px, 4px);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%,
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 6px 18px var(--heart-glow));
+            }
+            14% {
+                transform: scale(1.2);
+                filter: drop-shadow(0 10px 28px rgba(217, 4, 41, 0.95));
+            }
+            28% {
+                transform: scale(1);
+                filter: drop-shadow(0 6px 18px var(--heart-glow));
+            }
+            42% {
+                transform: scale(1.13);
+                filter: drop-shadow(0 8px 22px rgba(217, 4, 41, 0.8));
+            }
+        }
+
+        /* ── TYPOGRAPHY ── */
+        .login-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 33px;
+            color: var(--blush);
+            text-align: center;
+            margin-bottom: 4px;
+            text-shadow: 0 0 30px rgba(232, 99, 140, 0.6);
+            letter-spacing: 0.5px;
+        }
+        .login-sub {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            text-align: center;
+            margin-bottom: 34px;
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── INPUTS ── */
+        .input-group {
+            margin-bottom: 18px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(242, 167, 195, 0.7);
+            margin-bottom: 8px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            color: #fff;
+            font-size: 15px;
+            font-family: 'Lato', sans-serif;
+            outline: none;
+            transition: all 0.35s ease;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+        }
+        .input-group input:focus {
+            border-color: rgba(232, 99, 140, 0.55);
+            box-shadow:
+                0 0 0 4px rgba(232, 99, 140, 0.08),
+                0 0 25px rgba(232, 99, 140, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        /* ── BUTTON ── */
+        .btn-love {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--rose), var(--mauve));
+            border: none;
+            border-radius: 16px;
+            color: #fff;
+            font-size: 16px;
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 30px rgba(192, 107, 154, 0.5);
+        }
+        .btn-love:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 40px rgba(192, 107, 154, 0.7);
+        }
+        .btn-love:active {
+            transform: scale(0.97);
+        }
+        .btn-love::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent);
+            border-radius: inherit;
+        }
+
+        /* ── ERROR ── */
+        .error-msg {
+            color: #ff8a9e;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 14px;
+            min-height: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .error-msg.show {
+            opacity: 1;
+        }
+        .hint-text {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.2);
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── SUCCESS OVERLAY ── */
+        #success-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(13, 7, 24, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+        #success-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* ── LARGE 3D CSS HEART (Overlay) ── */
+        .overlay-heart-scale {
+            /* scales the entire heart structure */
+            transform: scale(4);
+            margin-bottom: 48px;
+            animation: overlayHeartAppear 0.7s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+        }
+        @keyframes overlayHeartAppear {
+            0% {
+                transform: scale(0) rotate(-25deg);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(4.6) rotate(5deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(4) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .overlay-heart-inner {
+            position: relative;
+            width: 62px;
+            height: 56px;
+            animation: heartbeatOverlay 1.4s ease-in-out infinite;
+            filter: drop-shadow(0 8px 30px rgba(217, 4, 41, 0.9));
+        }
+        .overlay-heart-inner::before,
+        .overlay-heart-inner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 31px;
+            height: 50px;
+            border-radius: 31px 31px 0 0;
+            background: linear-gradient(175deg,
+                    #ff5c72 0%,
+                    #ff2942 6%,
+                    #e31b3b 22%,
+                    #c4102b 48%,
+                    #8b0000 82%,
+                    #5c0000 100%);
+            box-shadow: inset 0 2px 6px rgba(255, 180, 190, 0.5),
+                inset 0 -4px 10px rgba(0, 0, 0, 0.4);
+        }
+        .overlay-heart-inner::before {
+            left: 0;
+            transform-origin: 100% 100%;
+            transform: rotate(45deg);
+        }
+        .overlay-heart-inner::after {
+            left: 31px;
+            transform-origin: 0 100%;
+            transform: rotate(-45deg);
+        }
+        .overlay-heart-inner .overlay-heart-shine {
+            position: absolute;
+            top: 5px;
+            left: 10px;
+            width: 18px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            z-index: 2;
+            pointer-events: none;
+            animation: shineShift 2.5s ease-in-out infinite;
+        }
+        @keyframes heartbeatOverlay {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            14% {
+                transform: scale(1.18);
+            }
+            28% {
+                transform: scale(1);
+            }
+            42% {
+                transform: scale(1.12);
+            }
+        }
+
+        /* welcome text below heart */
+        .overlay-welcome {
+            font-family: 'Dancing Script', cursive;
+            font-size: 38px;
+            color: #f2a7c3;
+            text-align: center;
+            text-shadow: 0 0 40px rgba(232, 99, 140, 0.7);
+            animation: fadeUpOverlay 0.7s 0.3s both;
+            margin-bottom: 6px;
+        }
+        .overlay-subtext {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.45);
+            font-style: italic;
+            text-align: center;
+            animation: fadeUpOverlay 0.7s 0.5s both;
+            letter-spacing: 0.5px;
+        }
+        @keyframes fadeUpOverlay {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #success-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="success-canvas"></canvas>
+
+    <div class="login-wrap">
+        <div class="login-card">
+            <!-- 3D CSS Red Heart -->
+            <div class="logo-heart-wrap">
+                <div class="logo-heart">
+                    <span class="heart-shine"></span>
+                </div>
+            </div>
+            <h1 class="login-title">Just For You</h1>
+            <p class="login-sub">A secret place made with all my love</p>
+
+            <div class="input-group">
+                <label>Your Name</label>
+                <input type="text" id="username" placeholder="Enter your name..." autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label>Secret Key</label>
+                <input type="password" id="password" placeholder="Our secret..." autocomplete="off">
+            </div>
+            <button class="btn-love" onclick="doLogin()">✨ Enter Our World ✨</button>
+            <p class="error-msg" id="err">Hmm, that doesn't seem right 💭</p>
+            <p class="hint-text">Only you know the way in 🌹</p>
+        </div>
+    </div>
+
+    <!-- SUCCESS OVERLAY — now with large 3D red beating heart -->
+    <div id="success-overlay">
+        <div class="overlay-heart-scale">
+            <div class="overlay-heart-inner">
+                <span class="overlay-heart-shine"></span>
+            </div>
+        </div>
+        <h2 class="overlay-welcome">Welcome, Anna 💕</h2>
+        <p class="overlay-subtext">Hold tight… your world is loading ✨</p>
+    </div>
+
+    <script>
+        // Check already logged in
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            window.location.href = 'home.html';
+        }
+
+        // === BACKGROUND ANIMATION ===
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let W, H;
+
+        function resizeBg() {
+            W = bgCanvas.width = window.innerWidth;
+            H = bgCanvas.height = window.innerHeight;
+        }
+        resizeBg();
+        window.addEventListener('resize', resizeBg);
+
+        const particles = [];
+        const COLORS = ['#e8638c', '#f2a7c3', '#c06b9a', '#b39ddb', '#5bb8d4', '#f5c842'];
+        for (let i = 0; i < 60; i++) {
+            particles.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: -Math.random() * 0.5 - 0.2,
+                size: Math.random() * 12 + 4,
+                opacity: Math.random() * 0.5 + 0.1,
+                color: COLORS[Math.floor(Math.random() * COLORS.length)],
+                type: Math.random() > 0.5 ? 'heart' : 'circle',
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        let t = 0;
+
+        function drawHeart(ctx, x, y, size, color, opacity) {
+            ctx.save();
+            ctx.globalAlpha = opacity;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(x, y + size * 0.3);
+            ctx.bezierCurveTo(x, y, x - size * 0.5, y, x - size * 0.5, y + size * 0.3);
+            ctx.bezierCurveTo(x - size * 0.5, y + size * 0.6, x, y + size * 0.9, x, y + size);
+            ctx.bezierCurveTo(x, y + size * 0.9, x + size * 0.5, y + size * 0.6, x + size * 0.5, y + size * 0.3);
+            ctx.bezierCurveTo(x + size * 0.5, y, x, y, x, y + size * 0.3);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        let hue = 280;
+
+        function bgLoop() {
+            hue = (hue + 0.1) % 360;
+            bgCtx.clearRect(0, 0, W, H);
+            const gr = bgCtx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H));
+            gr.addColorStop(0, `hsl(${hue}, 40%, 10%)`);
+            gr.addColorStop(0.5, `hsl(${(hue+30)%360}, 35%, 7%)`);
+            gr.addColorStop(1, `hsl(${(hue+60)%360}, 30%, 4%)`);
+            bgCtx.fillStyle = gr;
+            bgCtx.fillRect(0, 0, W, H);
+
+            t += 0.01;
+            particles.forEach(p => {
+                p.x += p.vx + Math.sin(t + p.phase) * 0.3;
+                p.y += p.vy;
+                if (p.y < -30) { p.y = H + 10;
+                    p.x = Math.random() * W; }
+                if (p.x < -30) p.x = W + 10;
+                if (p.x > W + 30) p.x = -10;
+                const pulse = 0.85 + Math.sin(t * 2 + p.phase) * 0.15;
+                if (p.type === 'heart') {
+                    drawHeart(bgCtx, p.x - p.size * 0.5 * pulse, p.y - p.size * 0.5 * pulse, p.size * pulse, p
+                        .color, p.opacity);
+                } else {
+                    bgCtx.save();
+                    bgCtx.globalAlpha = p.opacity;
+                    bgCtx.fillStyle = p.color;
+                    bgCtx.beginPath();
+                    bgCtx.arc(p.x, p.y, p.size / 2 * pulse, 0, Math.PI * 2);
+                    bgCtx.fill();
+                    bgCtx.restore();
+                }
+            });
+            requestAnimationFrame(bgLoop);
+        }
+        bgLoop();
+
+        // LOGIN
+        function doLogin() {
+            const u = document.getElementById('username').value.trim().toLowerCase();
+            const p = document.getElementById('password').value.trim();
+            const err = document.getElementById('err');
+            if (u === 'anna' && p === '15may2009') {
+                err.classList.remove('show');
+                localStorage.setItem('isLoggedIn', 'true');
+                showSuccessAnimation();
+            } else {
+                err.classList.add('show');
+                document.querySelector('.login-card').style.animation = 'shake 0.4s ease';
+                setTimeout(() => document.querySelector('.login-card').style.animation =
+                    'cardFloat 6s ease-in-out infinite', 500);
+            }
+        }
+
+        document.getElementById('password').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+        document.getElementById('username').addEventListener('keydown', e => { if (e.key === 'Enter') document
+                .getElementById('password').focus(); });
+
+        // Add shake keyframe
+        const style = document.createElement('style');
+        style.textContent =
+            `@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-10px)} 40%{transform:translateX(10px)} 60%{transform:translateX(-8px)} 80%{transform:translateX(8px)} }`;
+        document.head.appendChild(style);
+
+        // SUCCESS ANIMATION
+        const sCvs = document.getElementById('success-canvas');
+        const sCtx = sCvs.getContext('2d');
+        let sParticles = [];
+
+        function showSuccessAnimation() {
+            const overlay = document.getElementById('success-overlay');
+            overlay.classList.add('show');
+            sCvs.width = window.innerWidth;
+            sCvs.height = window.innerHeight;
+            spawnSuccessHearts();
+            // Extended duration — now ~5.5 seconds so the beating heart is visible longer
+            setTimeout(() => { window.location.href = 'home.html'; }, 5500);
+        }
+
+        function spawnSuccessHearts() {
+            for (let i = 0; i < 150; i++) {
+                sParticles.push({
+                    x: Math.random() * window.innerWidth,
+                    y: window.innerHeight + 20,
+                    vx: (Math.random() - 0.5) * 5,
+                    vy: -Math.random() * 7 - 3,
+                    size: Math.random() * 22 + 8,
+                    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+                    opacity: 1,
+                    life: 1,
+                    decay: Math.random() * 0.008 + 0.004
+                });
+            }
+            animateSuccess();
+        }
+
+        function animateSuccess() {
+            sCtx.clearRect(0, 0, sCvs.width, sCvs.height);
+            sParticles = sParticles.filter(p => p.life > 0);
+            sParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.05;
+                p.life -= p.decay;
+                p.opacity = p.life;
+                drawHeart(sCtx, p.x - p.size / 2, p.y - p.size / 2, p.size, p.color, p.opacity);
+            });
+            if (sParticles.length > 0) requestAnimationFrame(animateSuccess);
+        }
+    </script>
+</body>
+</html>

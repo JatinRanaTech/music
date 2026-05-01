@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Our Love Story 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;600;700&family=Lato:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose: #e8638c;
+      --blush: #f2a7c3;
+      --mauve: #c06b9a;
+      --plum: #7b3f6e;
+      --deep: #1a0e2e;
+      --deeper: #0d0718;
+      --gold: #f5c842;
+      --amber: #f0a030;
+      --cream: #fff5f0;
+      --teal: #5bb8d4;
+      --sky: #a0d8ef;
+      --lavender: #b39ddb;
+      --mint: #7ec8a0;
+      --peach: #ffb085;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--deeper);
+      font-family: 'Lato', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    #cursor {
+      position: fixed; z-index: 99999;
+      width: 20px; height: 20px;
+      pointer-events: none;
+      transform: translate(-50%,-50%);
+      font-size: 16px;
+      transition: transform 0.1s;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 14px 20px;
+      background: rgba(13,7,24,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(232,99,140,0.15);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Dancing Script', cursive;
+      font-size: 22px; color: var(--blush);
+      text-shadow: 0 0 20px rgba(232,99,140,0.5);
+    }
+    .nav-links {
+      display: flex; gap: 6px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display:none; }
+    .nav-link {
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 12px; color: rgba(255,255,255,0.6);
+      cursor: pointer; white-space: nowrap;
+      transition: all 0.3s; border: 1px solid transparent;
+      background: transparent;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: rgba(232,99,140,0.15);
+      border-color: rgba(232,99,140,0.3);
+      color: var(--blush);
+    }
+    .music-btn {
+      background: none; border: 1px solid rgba(232,99,140,0.3);
+      border-radius: 50%; width: 36px; height: 36px;
+      color: var(--blush); cursor: pointer; font-size: 16px;
+      display:flex; align-items:center; justify-content:center;
+      transition: all 0.3s; flex-shrink:0;
+    }
+    .music-btn:hover { background: rgba(232,99,140,0.2); transform: scale(1.1); }
+
+    /* PARTICLE CANVAS */
+    #particle-canvas { position:fixed; inset:0; pointer-events:none; z-index:1; }
+    #touch-canvas { position:fixed; inset:0; pointer-events:none; z-index:5; }
+
+    /* SECTIONS */
+    .section {
+      min-height: 100vh; position: relative; z-index: 2;
+      display: none; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 80px 20px 40px;
+    }
+    .section.active { display: flex; }
+
+    /* HERO SECTION */
+    #hero-section { overflow: hidden; }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, #1a0e2e 0%, #2d1040 40%, #1a0a1a 70%, #0d0718 100%);
+      z-index: -1;
+    }
+    .hero-orb {
+      position: absolute; border-radius: 50%; filter: blur(60px);
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+    .orb1 { width:300px;height:300px;background:rgba(232,99,140,0.15);top:-50px;left:-80px; }
+    .orb2 { width:250px;height:250px;background:rgba(179,157,219,0.12);bottom:50px;right:-60px;animation-delay:-3s; }
+    .orb3 { width:200px;height:200px;background:rgba(91,184,212,0.1);top:40%;left:60%;animation-delay:-5s; }
+    @keyframes orbFloat { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(20px,-20px) scale(1.05)} 66%{transform:translate(-15px,15px) scale(0.97)} }
+
+    .hero-date {
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+      opacity: 0; animation: fadeUp 1s 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 10vw, 72px);
+      color: #fff; text-align: center; line-height: 1.15;
+      opacity: 0; animation: fadeUp 1s 0.6s forwards;
+      margin-bottom: 12px;
+    }
+    .hero-title em { color: var(--blush); font-style: italic; }
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; color: rgba(255,255,255,0.5); text-align: center;
+      font-style: italic; opacity: 0; animation: fadeUp 1s 0.9s forwards;
+      max-width: 320px; line-height: 1.7;
+    }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+    .hero-heart {
+      font-size: 80px; margin: 30px 0;
+      animation: heartbeat 1.4s ease-in-out infinite, fadeUp 1s 0.5s both;
+      filter: drop-shadow(0 0 30px rgba(232,99,140,0.8));
+    }
+    @keyframes heartbeat { 0%,100%{transform:scale(1)} 14%{transform:scale(1.2)} 28%{transform:scale(1)} 42%{transform:scale(1.15)} }
+
+    .scroll-hint {
+      position: absolute; bottom: 30px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.3); font-size: 11px; letter-spacing: 2px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-hint span { font-size: 20px; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+    /* ANIMATED CHARACTERS */
+    .character-row {
+      display: flex; gap: 30px; justify-content: center;
+      margin: 30px 0; flex-wrap: wrap;
+    }
+    .char-wrap { text-align: center; }
+    .char-emoji {
+      font-size: 50px; display: block;
+      animation: charBounce 2s ease-in-out infinite;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+    }
+    .char-emoji.teddy { animation-delay: 0s; }
+    .char-emoji.penguin { animation-delay: 0.4s; animation-name: charWaddle; }
+    .char-emoji.duck { animation-delay: 0.8s; animation-name: charFloat; }
+    @keyframes charBounce { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-14px) rotate(3deg)} }
+    @keyframes charWaddle { 0%,100%{transform:translateY(0) rotate(-5deg)} 25%{transform:translateY(-6px) rotate(5deg)} 50%{transform:translateY(0) rotate(-5deg)} 75%{transform:translateY(-6px) rotate(5deg)} }
+    @keyframes charFloat { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-10px) scale(1.05)} }
+    .char-label { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 6px; letter-spacing: 1px; }
+
+    /* COUNTDOWN */
+    .countdown-wrap {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(232,99,140,0.2);
+      border-radius: 20px; padding: 24px 28px;
+      margin: 24px 0; width: 100%; max-width: 360px;
+      text-align: center;
+    }
+    .countdown-label { font-size: 11px; letter-spacing: 2px; color: var(--blush); text-transform: uppercase; margin-bottom: 14px; }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+    .count-box { background: rgba(232,99,140,0.1); border-radius: 12px; padding: 10px 6px; }
+    .count-num { font-family: 'Playfair Display', serif; font-size: 28px; color: #fff; line-height: 1; }
+    .count-unit { font-size: 9px; color: rgba(255,255,255,0.4); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+
+    /* LOVE METER */
+    .love-meter {
+      width: 100%; max-width: 320px; margin: 16px 0;
+    }
+    .love-meter-label { font-size: 11px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; text-align: center; }
+    .meter-bar {
+      height: 12px; background: rgba(255,255,255,0.08);
+      border-radius: 6px; overflow: hidden;
+      border: 1px solid rgba(232,99,140,0.2);
+    }
+    .meter-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--rose), var(--gold), var(--blush));
+      border-radius: 6px;
+      transition: width 3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 12px rgba(232,99,140,0.5);
+      position: relative; overflow: hidden;
+    }
+    .meter-fill::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+    @keyframes shimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+    .meter-pct { text-align: center; font-size: 13px; color: var(--gold); margin-top: 6px; }
+
+    /* SECTION HEADINGS */
+    .sec-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 40px; color: var(--blush);
+      text-align: center; margin-bottom: 8px;
+      text-shadow: 0 0 30px rgba(232,99,140,0.4);
+    }
+    .sec-subtitle {
+      font-size: 13px; color: rgba(255,255,255,0.4);
+      text-align: center; margin-bottom: 32px;
+      letter-spacing: 1px; font-style: italic;
+    }
+
+    /* CARDS SECTION */
+    .cards-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; width: 100%; max-width: 420px;
+    }
+    .flip-card {
+      height: 160px; cursor: pointer;
+      perspective: 1000px;
+    }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.4,0.2,0.2,1);
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute; inset: 0;
+      border-radius: 18px; backface-visibility: hidden;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 14px; gap: 8px;
+    }
+    .flip-front {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(232,99,140,0.2);
+      transition: box-shadow 0.3s;
+    }
+    .flip-card:hover .flip-front { box-shadow: 0 0 30px rgba(232,99,140,0.2); }
+    .flip-back {
+      background: linear-gradient(135deg, rgba(232,99,140,0.2), rgba(179,157,219,0.2));
+      border: 1px solid rgba(179,157,219,0.3);
+      transform: rotateY(180deg);
+    }
+    .card-icon { font-size: 32px; animation: cardPulse 3s ease-in-out infinite; }
+    @keyframes cardPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+    .card-front-title { font-size: 13px; color: rgba(255,255,255,0.7); text-align:center; font-weight: 600; }
+    .card-back-text { font-size: 12px; color: rgba(255,255,255,0.8); text-align: center; line-height: 1.6; font-style: italic; }
+    .card-tap-hint { font-size: 10px; color: rgba(255,255,255,0.25); letter-spacing: 1px; }
+
+    /* LOVE LETTER */
+    #letter-section { background: linear-gradient(160deg, #0d0718, #1a0a2a, #0d1520); }
+    .letter-paper {
+      background: rgba(255,248,240,0.04);
+      border: 1px solid rgba(245,200,66,0.15);
+      border-radius: 20px; padding: 32px 24px;
+      max-width: 480px; width: 100%;
+      position: relative; overflow: hidden;
+    }
+    .letter-paper::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--gold), var(--teal), var(--lavender));
+    }
+    .letter-greeting {
+      font-family: 'Dancing Script', cursive;
+      font-size: 26px; color: var(--gold);
+      margin-bottom: 20px; display: block;
+    }
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px; color: rgba(255,255,255,0.75);
+      line-height: 1.9; white-space: pre-wrap;
+    }
+    .letter-cursor {
+      display: inline-block; width: 2px; height: 18px;
+      background: var(--blush); margin-left: 2px;
+      animation: blink 1s step-end infinite; vertical-align: middle;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    .letter-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 22px; color: var(--blush);
+      text-align: right; margin-top: 24px; display: block;
+    }
+    .autoscroll-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 24px;
+      background: rgba(245,200,66,0.1);
+      border: 1px solid rgba(245,200,66,0.3);
+      border-radius: 30px; color: var(--gold);
+      font-size: 13px; cursor: pointer; margin-top: 16px;
+      transition: all 0.3s; width: fit-content; align-self: center;
+    }
+    .autoscroll-btn:hover { background: rgba(245,200,66,0.2); }
+
+    /* MALDIVES */
+    #maldives-section { overflow: hidden; padding: 80px 0 0; }
+    .maldives-scene {
+      width: 100%; position: relative;
+      height: 420px; overflow: hidden;
+    }
+    #sky-canvas, #wave-canvas {
+      position: absolute; left: 0; right: 0;
+    }
+    #sky-canvas { top: 0; width:100%; height:100%; }
+    #wave-canvas { bottom: 0; width:100%; height:200px; }
+    .maldives-text {
+      position: relative; z-index: 10;
+      text-align: center; padding: 60px 20px 0;
+    }
+    .sun-emoji {
+      font-size: 60px; display: block;
+      animation: sunPulse 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(245,200,66,0.6));
+    }
+    @keyframes sunPulse { 0%,100%{transform:scale(1);filter:drop-shadow(0 0 20px rgba(245,200,66,0.6))} 50%{transform:scale(1.08);filter:drop-shadow(0 0 40px rgba(245,200,66,0.9))} }
+
+    /* STORY MODE */
+    #story-section { padding: 80px 0 0; }
+    .story-slider { width: 100%; overflow: hidden; }
+    .story-track {
+      display: flex; transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+      width: 100%;
+    }
+    .story-slide {
+      min-width: 100vw; min-height: calc(100vh - 60px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 40px 24px; text-align: center;
+      position: relative;
+    }
+    .slide-emoji { font-size: 70px; margin-bottom: 24px; animation: slideEmojiFloat 3s ease-in-out infinite; }
+    @keyframes slideEmojiFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .slide-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px,5.5vw,28px);
+      color: #fff; line-height: 1.5;
+      max-width: 340px;
+    }
+    .slide-quote em { color: var(--blush); }
+    .slide-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px; color: rgba(255,255,255,0.55);
+      margin-top: 14px; font-style: italic;
+      max-width: 300px; line-height: 1.7;
+    }
+    .story-dots {
+      display: flex; gap: 10px; justify-content: center;
+      padding: 20px 0 40px;
+    }
+    .story-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,255,255,0.2); cursor: pointer;
+      transition: all 0.3s;
+    }
+    .story-dot.active { background: var(--rose); width: 24px; border-radius: 4px; }
+    .story-nav {
+      display: flex; gap: 16px; justify-content: center; padding-bottom: 20px;
+    }
+    .story-btn {
+      padding: 12px 30px;
+      background: rgba(232,99,140,0.15);
+      border: 1px solid rgba(232,99,140,0.3);
+      border-radius: 30px; color: var(--blush);
+      cursor: pointer; font-size: 13px;
+      transition: all 0.3s;
+    }
+    .story-btn:hover { background: rgba(232,99,140,0.3); }
+
+    /* PROPOSAL */
+    #proposal-section {
+      background: linear-gradient(160deg, #0d0718, #1a082a, #0d0d1f);
+    }
+    .proposal-scene {
+      font-size: 80px; text-align: center;
+      position: relative; margin: 20px 0;
+    }
+    .proposal-figure {
+      display: inline-block; font-size: 64px;
+      animation: proposalKneel 2s ease-in-out infinite alternate;
+    }
+    @keyframes proposalKneel { 0%{transform:translateY(0)} 100%{transform:translateY(-10px) rotate(-5deg)} }
+    .proposal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px,7vw,42px); color: #fff;
+      text-align: center; margin-bottom: 12px;
+      line-height: 1.3;
+    }
+    .proposal-title em { color: var(--gold); }
+    .proposal-sub {
+      font-size: 14px; color: rgba(255,255,255,0.45);
+      text-align: center; margin-bottom: 36px;
+      font-style: italic; max-width: 280px;
+    }
+    .proposal-btn {
+      padding: 18px 50px;
+      background: linear-gradient(135deg, var(--rose), var(--mauve));
+      border: none; border-radius: 50px;
+      color: #fff; font-size: 18px;
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700; letter-spacing: 1px;
+      cursor: pointer; position: relative;
+      box-shadow: 0 6px 40px rgba(232,99,140,0.5);
+      animation: proposalGlow 2s ease-in-out infinite;
+    }
+    @keyframes proposalGlow { 0%,100%{box-shadow:0 6px 40px rgba(232,99,140,0.5)} 50%{box-shadow:0 6px 60px rgba(232,99,140,0.9)} }
+    .proposal-ring { font-size: 30px; position: absolute; top: -20px; right: -20px; animation: ringFloat 2s ease-in-out infinite; }
+    @keyframes ringFloat { 0%,100%{transform:rotate(-10deg) translateY(0)} 50%{transform:rotate(10deg) translateY(-8px)} }
+
+    /* YES OVERLAY */
+    #yes-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(13,7,24,0.95);
+      display: none; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 40px;
+    }
+    #yes-overlay.show { display: flex; }
+    #yes-canvas { position: fixed; inset: 0; z-index: 9998; pointer-events: none; }
+    .yes-heart { font-size: 100px; animation: yesHeart 0.8s cubic-bezier(0.36,0.07,0.19,0.97) both; }
+    @keyframes yesHeart { 0%{transform:scale(0) rotate(-20deg)} 60%{transform:scale(1.3) rotate(5deg)} 100%{transform:scale(1) rotate(0)} }
+    .yes-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 42px; color: var(--gold);
+      margin-top: 20px; text-shadow: 0 0 40px rgba(245,200,66,0.8);
+    }
+    .yes-sub {
+      font-size: 16px; color: rgba(255,255,255,0.6);
+      margin-top: 12px; font-style: italic;
+    }
+    .yes-close {
+      margin-top: 30px; padding: 12px 30px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 30px; color: rgba(255,255,255,0.6);
+      cursor: pointer; font-size: 14px;
+    }
+
+    /* EASTER EGG */
+    #easter-egg {
+      position: fixed; bottom: 20px; left: 20px; z-index: 500;
+      width: 40px; height: 40px; cursor: pointer;
+      font-size: 24px; opacity: 0.3;
+      transition: opacity 0.3s, transform 0.3s;
+      animation: easterBob 4s ease-in-out infinite;
+    }
+    #easter-egg:hover { opacity: 1; transform: scale(1.3); }
+    @keyframes easterBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+    #secret-msg {
+      position: fixed; inset: 0; z-index: 9000;
+      background: rgba(13,7,24,0.95); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center;
+      flex-direction: column; padding: 40px;
+    }
+    #secret-msg.show { display: flex; }
+    .secret-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; color: #fff; text-align: center; line-height: 1.8;
+      max-width: 320px;
+    }
+    .secret-text em { color: var(--gold); }
+    .secret-close {
+      margin-top: 30px; padding: 12px 30px;
+      background: rgba(232,99,140,0.2); border: 1px solid rgba(232,99,140,0.3);
+      border-radius: 30px; color: var(--blush); cursor: pointer; font-size: 14px;
+    }
+
+    /* LOGOUT */
+    .logout-btn {
+      position: fixed; top: 14px; right: 80px; z-index: 1001;
+      font-size: 11px; color: rgba(255,255,255,0.25);
+      cursor: pointer; letter-spacing: 1px; padding: 7px;
+      transition: color 0.3s;
+    }
+    .logout-btn:hover { color: rgba(255,255,255,0.6); }
+
+    /* THEME TOGGLE */
+    .theme-btn {
+      position: fixed; top: 62px; right: 14px; z-index: 1001;
+      font-size: 20px; cursor: pointer; opacity: 0.5;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .theme-btn:hover { opacity: 1; transform: scale(1.2); }
+
+    /* DAY MODE */
+    body.day-mode {
+      --deep: #fff0f5; --deeper: #fce4ec;
+    }
+    body.day-mode nav { background: rgba(255,240,245,0.9); border-color: rgba(232,99,140,0.2); }
+    body.day-mode .nav-link { color: rgba(60,20,40,0.6); }
+    body.day-mode .nav-link:hover { color: var(--mauve); }
+    body.day-mode .flip-front { background: rgba(232,99,140,0.07); border-color: rgba(232,99,140,0.2); }
+    body.day-mode .hero-title { color: #2d1040; }
+    body.day-mode .slide-quote { color: #2d1040; }
+
+    /* SCROLL ANIMATIONS */
+    .fade-in-up {
+      opacity: 0; transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+    .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* SLIDE BACKGROUNDS */
+    .slide-1 { background: linear-gradient(160deg, #0d0718, #1a0e30); }
+    .slide-2 { background: linear-gradient(160deg, #0d1520, #0a1f30); }
+    .slide-3 { background: linear-gradient(160deg, #1a0a1a, #2a0a20); }
+    .slide-4 { background: linear-gradient(160deg, #0d1a10, #1a2a10); }
+    .slide-5 { background: linear-gradient(160deg, #1a1208, #2a1a08); }
+
+    /* HAMSTER SURPRISE */
+    #hamster-surprise {
+      position: fixed; bottom: -100px; right: 20px; z-index: 600;
+      font-size: 40px; cursor: pointer;
+      transition: bottom 1s cubic-bezier(0.4,0,0.2,1);
+      animation: hamsterWiggle 0.5s ease-in-out infinite alternate;
+    }
+    #hamster-surprise.pop-up { bottom: 20px; }
+    @keyframes hamsterWiggle { 0%{transform:rotate(-10deg)} 100%{transform:rotate(10deg)} }
+
+    /* NAV INDICATOR */
+    .nav-indicator {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--rose); display: inline-block;
+      margin-left: 4px; vertical-align: middle;
+      animation: navPulse 1s ease-in-out infinite;
+    }
+    @keyframes navPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.5)} }
+  </style>
+</head>
+<body>
+  <canvas id="particle-canvas"></canvas>
+  <canvas id="touch-canvas"></canvas>
+  <canvas id="yes-canvas"></canvas>
+
+  <div id="cursor">💗</div>
+
+  <nav>
+    <div class="nav-logo">💕 Anna</div>
+    <div class="nav-links">
+      <div class="nav-link active" onclick="showSection('hero')">Home</div>
+      <div class="nav-link" onclick="showSection('cards')">Cards</div>
+      <div class="nav-link" onclick="showSection('letter')">Letter</div>
+      <div class="nav-link" onclick="showSection('maldives')">Dreams</div>
+      <div class="nav-link" onclick="showSection('story')">Story</div>
+      <div class="nav-link" onclick="showSection('proposal')">💍</div>
+    </div>
+    <button class="music-btn" id="music-btn" onclick="toggleMusic()" title="Music">♪</button>
+  </nav>
+
+  <span class="logout-btn" onclick="logout()">exit</span>
+  <div class="theme-btn" onclick="toggleTheme()" title="Day/Night">🌙</div>
+  <div id="easter-egg" onclick="showSecret()">🐣</div>
+  <div id="hamster-surprise" onclick="hamsterClick()">🐹</div>
+
+  <!-- HERO -->
+  <div class="section active" id="hero-section">
+    <div class="hero-bg"></div>
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+
+    <p class="hero-date" id="hero-date">Since 15 May 2009</p>
+    <div class="hero-heart">💖</div>
+    <h1 class="hero-title">Made for<br><em>You, Anna</em></h1>
+    <p class="hero-sub">Every heartbeat, every breath, every moment — all crafted just for you.</p>
+
+    <div class="love-meter">
+      <div class="love-meter-label">💛 Love Meter</div>
+      <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+      <div class="meter-pct" id="meter-pct">0%</div>
+    </div>
+
+    <div class="countdown-wrap fade-in-up">
+      <div class="countdown-label">💫 Together since</div>
+      <div class="countdown-grid">
+        <div class="count-box"><div class="count-num" id="cd-y">0</div><div class="count-unit">Years</div></div>
+        <div class="count-box"><div class="count-num" id="cd-m">0</div><div class="count-unit">Months</div></div>
+        <div class="count-box"><div class="count-num" id="cd-d">0</div><div class="count-unit">Days</div></div>
+        <div class="count-box"><div class="count-num" id="cd-h">0</div><div class="count-unit">Hours</div></div>
+      </div>
+    </div>
+
+    <div class="character-row fade-in-up">
+      <div class="char-wrap"><span class="char-emoji teddy">🧸</span><div class="char-label">Teddy</div></div>
+      <div class="char-wrap"><span class="char-emoji penguin">🐧</span><div class="char-label">Penguin</div></div>
+      <div class="char-wrap"><span class="char-emoji duck">🦆</span><div class="char-label">Ducky</div></div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>↓</span>
+      <span style="font-size:10px;letter-spacing:2px;">EXPLORE</span>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="section" id="cards-section">
+    <h2 class="sec-title">Our World 🌸</h2>
+    <p class="sec-subtitle">Tap each card to reveal a secret</p>
+    <div class="cards-grid">
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span class="card-icon">📸</span>
+            <div class="card-front-title">Our Memories</div>
+            <div class="card-tap-hint">tap to open</div>
+          </div>
+          <div class="flip-back">
+            <span class="card-icon">✨</span>
+            <div class="card-back-text">Every photo tells a story only we understand. Our laughs, our tears, our everything.</div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span class="card-icon">💝</span>
+            <div class="card-front-title">Why I Love You</div>
+            <div class="card-tap-hint">tap to open</div>
+          </div>
+          <div class="flip-back">
+            <span class="card-icon">🌹</span>
+            <div class="card-back-text">Because you make ordinary days extraordinary. You are magic in human form.</div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span class="card-icon">⭐</span>
+            <div class="card-front-title">Special Moments</div>
+            <div class="card-tap-hint">tap to open</div>
+          </div>
+          <div class="flip-back">
+            <span class="card-icon">🌙</span>
+            <div class="card-back-text">Midnight talks, stolen glances, warm hugs — these are the moments I live for.</div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span class="card-icon">🌅</span>
+            <div class="card-front-title">Future Dreams</div>
+            <div class="card-tap-hint">tap to open</div>
+          </div>
+          <div class="flip-back">
+            <span class="card-icon">🏡</span>
+            <div class="card-back-text">A home, a garden, mornings together — I dream of every tomorrow with you.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="character-row" style="margin-top:30px;">
+      <div class="char-wrap"><span class="char-emoji" style="animation:charBounce 2s ease-in-out infinite;">🌸</span></div>
+      <div class="char-wrap"><span class="char-emoji" style="animation:charFloat 2.5s ease-in-out infinite;">🦋</span></div>
+      <div class="char-wrap"><span class="char-emoji" style="animation:charWaddle 1.8s ease-in-out infinite;">🌺</span></div>
+    </div>
+  </div>
+
+  <!-- LOVE LETTER -->
+  <div class="section" id="letter-section" style="display:none;flex-direction:column;align-items:center;">
+    <h2 class="sec-title">A Letter For You 💌</h2>
+    <p class="sec-subtitle">Written from the deepest corner of my heart</p>
+    <div class="letter-paper" id="letter-paper">
+      <span class="letter-greeting" id="letter-greeting"></span>
+      <div class="letter-body" id="letter-body"></div>
+      <span class="letter-cursor" id="letter-cursor"></span>
+      <span class="letter-sign" id="letter-sign" style="opacity:0;transition:opacity 1s;"></span>
+    </div>
+    <button class="autoscroll-btn" id="autoscroll-btn" onclick="toggleAutoScroll()">
+      🎬 Read Slowly Mode
+    </button>
+  </div>
+
+  <!-- MALDIVES -->
+  <div class="section" id="maldives-section" style="padding:80px 0 0;">
+    <div style="text-align:center;padding:0 20px 20px;position:relative;z-index:10;">
+      <h2 class="sec-title">Our Dream Paradise 🌊</h2>
+      <p class="sec-subtitle">Somewhere between the sky and the sea, that's where I want to be with you</p>
+    </div>
+    <div class="maldives-scene">
+      <canvas id="sky-canvas"></canvas>
+      <canvas id="wave-canvas"></canvas>
+      <div class="maldives-text">
+        <span class="sun-emoji">🌅</span>
+      </div>
+    </div>
+    <div style="padding:30px 24px;max-width:420px;text-align:center;">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:18px;color:rgba(255,255,255,0.6);line-height:1.8;font-style:italic;">
+        "I picture us there — barefoot on warm sand, watching the horizon glow. Just you, me, and the endless ocean... our own little world."
+      </p>
+      <div class="character-row" style="margin-top:24px;">
+        <span style="font-size:40px;animation:charFloat 2s ease-in-out infinite;">🐠</span>
+        <span style="font-size:40px;animation:charBounce 2.5s ease-in-out infinite;animation-delay:0.5s;">🐚</span>
+        <span style="font-size:40px;animation:charFloat 3s ease-in-out infinite;animation-delay:1s;">🦀</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <div class="section" id="story-section" style="padding:60px 0 0;flex-direction:column;">
+    <div class="story-slider">
+      <div class="story-track" id="story-track">
+        <div class="story-slide slide-1">
+          <span class="slide-emoji">🌟</span>
+          <h2 class="slide-quote">The day I <em>first saw you</em>…</h2>
+          <p class="slide-body">Time slowed. Everything else blurred. There was only you, and something in my heart said — "She's the one."</p>
+        </div>
+        <div class="story-slide slide-2">
+          <span class="slide-emoji">💬</span>
+          <h2 class="slide-quote">The first time you <em>laughed</em> with me…</h2>
+          <p class="slide-body">That sound became my favourite song. I wanted to make you laugh every single day for the rest of my life.</p>
+        </div>
+        <div class="story-slide slide-3">
+          <span class="slide-emoji">🌙</span>
+          <h2 class="slide-quote">Those <em>late nights</em> we stayed up…</h2>
+          <p class="slide-body">Talking about nothing and everything. You felt like home at 3am. You still do.</p>
+        </div>
+        <div class="story-slide slide-4">
+          <span class="slide-emoji">🌿</span>
+          <h2 class="slide-quote">You <em>changed everything</em>…</h2>
+          <p class="slide-body">I became a better person just by loving you. You are my greatest adventure and my safest harbour.</p>
+        </div>
+        <div class="story-slide slide-5">
+          <span class="slide-emoji">💖</span>
+          <h2 class="slide-quote"><em>This is for you,</em> Anna</h2>
+          <p class="slide-body">Every word, every pixel, every heartbeat on this page — built for you. Because you deserve the whole world, and I'm trying my best.</p>
+        </div>
+      </div>
+    </div>
+    <div class="story-dots" id="story-dots"></div>
+    <div class="story-nav">
+      <button class="story-btn" onclick="prevSlide()">← Previous</button>
+      <button class="story-btn" onclick="nextSlide()">Next →</button>
+    </div>
+  </div>
+
+  <!-- PROPOSAL -->
+  <div class="section" id="proposal-section">
+    <div class="hero-orb orb1" style="opacity:0.5;"></div>
+    <div class="hero-orb orb2" style="opacity:0.5;"></div>
+    <div class="proposal-scene">
+      🌹<span class="proposal-figure">🧎‍♂️</span>🌹
+    </div>
+    <h2 class="proposal-title">Will you be<br><em>mine forever?</em></h2>
+    <p class="proposal-sub">My heart already knows your answer… but I need to hear you say it 💕</p>
+    <button class="proposal-btn" onclick="sayYes()">
+      💍 Yes, Forever! 💍
+      <span class="proposal-ring">💍</span>
+    </button>
+    <div style="margin-top:30px;">
+      <div class="character-row">
+        <span style="font-size:40px;animation:heartbeat 1.4s ease-in-out infinite;">💗</span>
+        <span style="font-size:40px;animation:heartbeat 1.4s ease-in-out infinite 0.3s;">💓</span>
+        <span style="font-size:40px;animation:heartbeat 1.4s ease-in-out infinite 0.6s;">💞</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- YES OVERLAY -->
+  <div id="yes-overlay">
+    <div class="yes-heart">💍</div>
+    <div class="yes-text">She said YES! 🎉</div>
+    <div class="yes-sub">Now and forever, you are mine and I am yours 💕</div>
+    <button class="yes-close" onclick="closeYes()">Continue our journey ♾️</button>
+  </div>
+
+  <!-- SECRET MESSAGE -->
+  <div id="secret-msg">
+    <div class="secret-text">
+      🌟 <em>You found the secret!</em> 🌟<br><br>
+      Here's what nobody else knows:<br><br>
+      <em>"The first time I saw you smile, I knew I was in trouble. Beautiful, wonderful, hopeless trouble — and I never wanted to escape."</em><br><br>
+      This is just for you. 🐣
+    </div>
+    <button class="secret-close" onclick="closeSecret()">Close 💕</button>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="bg-music" loop>
+    <source src="assets/audio/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // AUTH GUARD
+    if (localStorage.getItem('isLoggedIn') !== 'true') {
+      window.location.href = 'index.html';
+    }
+
+    function logout() {
+      localStorage.removeItem('isLoggedIn');
+      window.location.href = 'index.html';
+    }
+
+    // === CURSOR ===
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    // === SECTION NAVIGATION ===
+    const sections = { hero:'hero-section', cards:'cards-section', letter:'letter-section', maldives:'maldives-section', story:'story-section', proposal:'proposal-section' };
+    let currentSection = 'hero';
+
+    function showSection(name) {
+      Object.values(sections).forEach(id => {
+        const el = document.getElementById(id);
+        el.style.display = 'none';
+        el.classList.remove('active');
+      });
+      const el = document.getElementById(sections[name]);
+      el.style.display = 'flex';
+      el.classList.add('active');
+      currentSection = name;
+      document.querySelectorAll('.nav-link').forEach((l,i) => {
+        l.classList.toggle('active', Object.keys(sections)[i] === name);
+      });
+      window.scrollTo(0,0);
+      if (name === 'letter') initLetter();
+      if (name === 'maldives') initMaldives();
+      if (name === 'story') initStory();
+      initFadeIns();
+    }
+
+    // === BACKGROUND PARTICLES ===
+    const pCvs = document.getElementById('particle-canvas');
+    const pCtx = pCvs.getContext('2d');
+    let PW, PH;
+    function resizeP() { PW = pCvs.width = window.innerWidth; PH = pCvs.height = window.innerHeight; }
+    resizeP(); window.addEventListener('resize', resizeP);
+
+    const bgParts = [];
+    const COLS = ['#e8638c','#f2a7c3','#c06b9a','#b39ddb','#5bb8d4','#f5c842','#7ec8a0','#ffb085'];
+    for (let i = 0; i < 40; i++) bgParts.push(newBgPart());
+    function newBgPart(x, y) {
+      return {
+        x: x ?? Math.random() * window.innerWidth,
+        y: y ?? Math.random() * window.innerHeight,
+        vx: (Math.random()-0.5)*0.5,
+        vy: -Math.random()*0.8-0.2,
+        size: Math.random()*10+4,
+        color: COLS[Math.floor(Math.random()*COLS.length)],
+        opacity: Math.random()*0.4+0.1,
+        life: 1, phase: Math.random()*Math.PI*2
+      };
+    }
+
+    function drawH(ctx, x, y, s, c, a) {
+      ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.moveTo(x,y+s*0.3);
+      ctx.bezierCurveTo(x,y,x-s*0.5,y,x-s*0.5,y+s*0.3);
+      ctx.bezierCurveTo(x-s*0.5,y+s*0.6,x,y+s*0.9,x,y+s);
+      ctx.bezierCurveTo(x,y+s*0.9,x+s*0.5,y+s*0.6,x+s*0.5,y+s*0.3);
+      ctx.bezierCurveTo(x+s*0.5,y,x,y,x,y+s*0.3);
+      ctx.fill(); ctx.restore();
+    }
+
+    let pt = 0, hue2 = 270;
+    function particleLoop() {
+      pt += 0.008; hue2 = (hue2 + 0.05) % 360;
+      pCtx.clearRect(0,0,PW,PH);
+      const gr = pCtx.createLinearGradient(0,0,PW,PH);
+      gr.addColorStop(0, `hsla(${hue2},40%,6%,1)`);
+      gr.addColorStop(0.5, `hsla(${(hue2+40)%360},35%,4%,1)`);
+      gr.addColorStop(1, `hsla(${(hue2+80)%360},30%,8%,1)`);
+      pCtx.fillStyle = gr; pCtx.fillRect(0,0,PW,PH);
+
+      for (let i = bgParts.length-1; i >= 0; i--) {
+        const p = bgParts[i];
+        p.x += p.vx + Math.sin(pt+p.phase)*0.3;
+        p.y += p.vy;
+        const pulse = 0.85 + Math.sin(pt*2+p.phase)*0.15;
+        drawH(pCtx, p.x-p.size*0.5*pulse, p.y-p.size*0.5*pulse, p.size*pulse, p.color, p.opacity);
+        if (p.y < -30) bgParts[i] = newBgPart(Math.random()*PW, PH+20);
+      }
+      requestAnimationFrame(particleLoop);
+    }
+    particleLoop();
+
+    // === TOUCH HEARTS ===
+    const tCvs = document.getElementById('touch-canvas');
+    const tCtx = tCvs.getContext('2d');
+    function resizeT() { tCvs.width = window.innerWidth; tCvs.height = window.innerHeight; }
+    resizeT(); window.addEventListener('resize', resizeT);
+
+    let touchParts = [];
+    function spawnTouchHearts(x, y, count = 6) {
+      for (let i = 0; i < count; i++) {
+        touchParts.push({
+          x, y,
+          vx: (Math.random()-0.5)*5,
+          vy: -Math.random()*5-2,
+          size: Math.random()*14+5,
+          color: COLS[Math.floor(Math.random()*COLS.length)],
+          opacity: 1, life: 1,
+          decay: Math.random()*0.025+0.015
+        });
+      }
+    }
+
+    function touchLoop() {
+      tCtx.clearRect(0,0,tCvs.width,tCvs.height);
+      touchParts = touchParts.filter(p=>p.life>0);
+      touchParts.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.1;
+        p.life -= p.decay; p.opacity = p.life;
+        drawH(tCtx, p.x-p.size/2, p.y-p.size/2, p.size, p.color, p.opacity);
+      });
+      requestAnimationFrame(touchLoop);
+    }
+    touchLoop();
+
+    let holdTimer = null;
+    document.addEventListener('click', e => { if (e.target.closest('button,input,a,.nav-link,.flip-card,.story-btn,.autoscroll-btn,.music-btn,.logout-btn,.theme-btn,.yes-close,.secret-close,.easter-egg,#easter-egg,#hamster-surprise')) return; spawnTouchHearts(e.clientX, e.clientY); });
+    document.addEventListener('touchstart', e => {
+      const t = e.touches[0];
+      spawnTouchHearts(t.clientX, t.clientY);
+      holdTimer = setTimeout(() => spawnTouchHearts(t.clientX, t.clientY, 20), 500);
+    });
+    document.addEventListener('touchend', () => clearTimeout(holdTimer));
+
+    // === COUNTDOWN ===
+    const START = new Date('2009-05-15');
+    function updateCountdown() {
+      const now = new Date();
+      const diff = now - START;
+      const years = Math.floor(diff / (365.25*24*3600*1000));
+      const months = Math.floor((diff % (365.25*24*3600*1000)) / (30.44*24*3600*1000));
+      const days = Math.floor((diff % (30.44*24*3600*1000)) / (24*3600*1000));
+      const hours = Math.floor((diff % (24*3600*1000)) / 3600000);
+      document.getElementById('cd-y').textContent = years;
+      document.getElementById('cd-m').textContent = months;
+      document.getElementById('cd-d').textContent = days;
+      document.getElementById('cd-h').textContent = hours;
+    }
+    updateCountdown(); setInterval(updateCountdown, 60000);
+
+    // === LOVE METER ===
+    setTimeout(() => {
+      const fill = document.getElementById('meter-fill');
+      const pct = document.getElementById('meter-pct');
+      fill.style.width = '100%';
+      let n = 0; const iv = setInterval(() => { n++; pct.textContent = n+'%'; if(n>=100) clearInterval(iv); }, 30);
+    }, 800);
+
+    // === MUSIC ===
+    const audio = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    let playing = false;
+    audio.volume = 0;
+    function toggleMusic() {
+      if (!playing) {
+        audio.play().catch(()=>{});
+        fade(audio, 0, 0.35, 2000);
+        musicBtn.textContent = '♫'; playing = true;
+      } else {
+        fade(audio, audio.volume, 0, 1000, () => { audio.pause(); });
+        musicBtn.textContent = '♪'; playing = false;
+      }
+    }
+    function fade(a, from, to, dur, cb) {
+      const start = Date.now();
+      function step() {
+        const p = Math.min((Date.now()-start)/dur,1);
+        a.volume = from + (to-from)*p;
+        if (p < 1) requestAnimationFrame(step);
+        else if (cb) cb();
+      }
+      step();
+    }
+    // Auto-attempt play on first interaction
+    document.addEventListener('click', () => { if (!playing) { audio.play().then(()=>{ playing=true; musicBtn.textContent='♫'; fade(audio,0,0.35,2000); }).catch(()=>{}); } }, { once: true });
+
+    // === FLIP CARDS ===
+    function flipCard(el) {
+      el.classList.toggle('flipped');
+      spawnTouchHearts(el.getBoundingClientRect().left + el.offsetWidth/2, el.getBoundingClientRect().top + el.offsetHeight/2, 10);
+    }
+
+    // === LOVE LETTER ===
+    const letterText = `My dearest Anna,
+
+I don't quite know where to begin — because where does love begin? Maybe it starts in a single glance. Maybe it was the first time I heard your voice, or the first time your smile caught me completely off guard.
+
+I know this: loving you is the most natural thing I have ever done. It feels as easy as breathing and as essential as sunlight.
+
+You have this extraordinary gift of making ordinary moments feel like miracles. A walk becomes an adventure. A conversation becomes poetry. Just being near you feels like standing in the warmest, most perfect light.
+
+I love the way you laugh — how it fills a room and makes everything around you brighter. I love the way you think — carefully, curiously, with such a beautiful mind. I love your kindness, the way you care about small things and treat them with big hearts.
+
+I love that you exist. That on this enormous, spinning planet, somehow we found each other. I think about how fragile that timing was, and how miraculous it is that we are here — together.
+
+You make me want to be better. You make me want to wake up earlier to see more sunrises, to pay attention to small joys, to love more deeply and fear less.
+
+Wherever life takes us — through seasons and storms, through quiet days and loud celebrations — I want to be beside you. I want to be the person who holds your hand and says: "You are not alone. I am here."
+
+So, Anna — this entire world, these little animations, these words — they are all just my clumsy, imperfect way of saying one simple thing:
+
+I love you. More than you know. More than words. More than everything.
+
+Always and forever,`;
+
+    let letterStarted = false;
+    let autoScrollActive = false;
+    let autoScrollTimer = null;
+
+    function initLetter() {
+      if (letterStarted) return;
+      letterStarted = true;
+      document.getElementById('letter-greeting').textContent = '';
+      document.getElementById('letter-body').textContent = '';
+      document.getElementById('letter-sign').style.opacity = '0';
+      typeText('letter-greeting', 'My dearest Anna,\n', 50, () => {
+        typeText('letter-body', letterText.replace('My dearest Anna,\n','').replace('\nAlways and forever,',''), 28, () => {
+          document.getElementById('letter-cursor').style.display = 'none';
+          document.getElementById('letter-sign').textContent = 'Always and forever, yours 💕';
+          document.getElementById('letter-sign').style.opacity = '1';
+        });
+      });
+    }
+
+    function typeText(id, text, speed, cb) {
+      const el = document.getElementById(id);
+      let i = 0;
+      function next() {
+        if (i < text.length) {
+          el.textContent += text[i++];
+          el.parentElement.scrollTop = el.parentElement.scrollHeight;
+          setTimeout(next, speed);
+        } else if (cb) cb();
+      }
+      next();
+    }
+
+    function toggleAutoScroll() {
+      autoScrollActive = !autoScrollActive;
+      const btn = document.getElementById('autoscroll-btn');
+      if (autoScrollActive) {
+        btn.textContent = '⏹ Stop Cinematic Mode';
+        const paper = document.getElementById('letter-paper');
+        autoScrollTimer = setInterval(() => {
+          paper.parentElement.scrollTop += 1;
+        }, 40);
+      } else {
+        btn.textContent = '🎬 Read Slowly Mode';
+        clearInterval(autoScrollTimer);
+      }
+    }
+
+    // === MALDIVES ===
+    let maldivesInit = false;
+    function initMaldives() {
+      if (maldivesInit) return;
+      maldivesInit = true;
+
+      const sCvs = document.getElementById('sky-canvas');
+      const sCtx = sCvs.getContext('2d');
+      const wCvs = document.getElementById('wave-canvas');
+      const wCtx = wCvs.getContext('2d');
+
+      function resizeM() {
+        sCvs.width = window.innerWidth; sCvs.height = 420;
+        wCvs.width = window.innerWidth; wCvs.height = 200;
+      }
+      resizeM(); window.addEventListener('resize', resizeM);
+
+      let mt = 0;
+      function skyLoop() {
+        mt += 0.005;
+        const W = sCvs.width, H = sCvs.height;
+        const r = sCtx.createLinearGradient(0,0,0,H);
+        const hh = (mt * 20) % 360;
+        r.addColorStop(0, `hsl(${200+Math.sin(mt)*20}, 60%, ${15+Math.sin(mt)*5}%)`);
+        r.addColorStop(0.3, `hsl(${(hh+20)%360}, 70%, 35%)`);
+        r.addColorStop(0.6, `hsl(${30+Math.sin(mt)*10}, 80%, 55%)`);
+        r.addColorStop(0.85, `hsl(${15+Math.sin(mt)*5}, 75%, 45%)`);
+        r.addColorStop(1, `hsl(210, 60%, 35%)`);
+        sCtx.fillStyle = r; sCtx.fillRect(0,0,W,H);
+
+        // Sun
+        const sunX = W/2 + Math.sin(mt*0.3)*50;
+        const sunY = H*0.28 + Math.sin(mt*0.2)*10;
+        const sunGr = sCtx.createRadialGradient(sunX,sunY,0,sunX,sunY,60);
+        sunGr.addColorStop(0,'rgba(255,240,150,1)');
+        sunGr.addColorStop(0.3,'rgba(255,200,60,0.9)');
+        sunGr.addColorStop(0.6,'rgba(255,150,30,0.4)');
+        sunGr.addColorStop(1,'rgba(255,100,0,0)');
+        sCtx.fillStyle = sunGr; sCtx.beginPath(); sCtx.arc(sunX,sunY,60,0,Math.PI*2); sCtx.fill();
+
+        // Clouds
+        drawCloud(sCtx, 60+Math.sin(mt*0.4)*30, 50, 80, 'rgba(255,255,255,0.12)');
+        drawCloud(sCtx, W-100+Math.sin(mt*0.3+1)*20, 80, 60, 'rgba(255,255,255,0.08)');
+        drawCloud(sCtx, W/2+Math.sin(mt*0.5)*40, 30, 50, 'rgba(255,255,255,0.06)');
+
+        // Reflection
+        const refGr = sCtx.createLinearGradient(0,H*0.7,0,H);
+        refGr.addColorStop(0,'rgba(255,180,60,0.3)');
+        refGr.addColorStop(1,'rgba(255,100,0,0.1)');
+        sCtx.fillStyle = refGr;
+        sCtx.fillRect(sunX-40, H*0.7, 80, H*0.3);
+
+        requestAnimationFrame(skyLoop);
+      }
+
+      function drawCloud(ctx, x, y, w, col) {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.ellipse(x,y,w,20,0,0,Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(x-w*0.3,y+5,w*0.5,14,0,0,Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(x+w*0.3,y+5,w*0.4,12,0,0,Math.PI*2); ctx.fill();
+      }
+
+      let wt = 0;
+      function waveLoop() {
+        wt += 0.03;
+        const W = wCvs.width, H = wCvs.height;
+        wCtx.clearRect(0,0,W,H);
+
+        for (let i = 3; i >= 0; i--) {
+          const alpha = 0.15 + i*0.12;
+          const yOff = H*0.3 + i*20;
+          const amp = 15 + i*8;
+          const freq = 0.012 - i*0.002;
+          const speed = wt - i*0.5;
+          wCtx.beginPath(); wCtx.moveTo(0, H);
+          for (let x = 0; x <= W; x += 4) {
+            const y = yOff + Math.sin(x*freq + speed)*amp + Math.sin(x*freq*0.5 + speed*1.3)*amp*0.5;
+            wCtx.lineTo(x, y);
+          }
+          wCtx.lineTo(W,H); wCtx.closePath();
+          const wg = wCtx.createLinearGradient(0,0,0,H);
+          wg.addColorStop(0, `hsla(200, 70%, ${35+i*8}%, ${alpha})`);
+          wg.addColorStop(1, `hsla(210, 60%, 20%, ${alpha*0.5})`);
+          wCtx.fillStyle = wg; wCtx.fill();
+
+          // Shimmer on wave top
+          wCtx.strokeStyle = `rgba(255,255,255,${0.05+i*0.03})`;
+          wCtx.lineWidth = 1; wCtx.stroke();
+        }
+        requestAnimationFrame(waveLoop);
+      }
+      skyLoop(); waveLoop();
+    }
+
+    // === STORY ===
+    const slides = document.querySelectorAll('.story-slide');
+    let currentSlide = 0;
+    let storyInit = false;
+
+    function initStory() {
+      if (storyInit) return;
+      storyInit = true;
+      const dots = document.getElementById('story-dots');
+      slides.forEach((_, i) => {
+        const d = document.createElement('div');
+        d.className = 'story-dot' + (i===0?' active':'');
+        d.onclick = () => goSlide(i);
+        dots.appendChild(d);
+      });
+    }
+
+    function goSlide(n) {
+      currentSlide = Math.max(0, Math.min(slides.length-1, n));
+      document.getElementById('story-track').style.transform = `translateX(-${currentSlide * 100}vw)`;
+      document.querySelectorAll('.story-dot').forEach((d,i) => d.classList.toggle('active', i===currentSlide));
+    }
+    function nextSlide() { goSlide(currentSlide+1); }
+    function prevSlide() { goSlide(currentSlide-1); }
+
+    // Touch swipe
+    let swipeX = 0;
+    document.addEventListener('touchstart', e => { swipeX = e.touches[0].clientX; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      if (currentSection !== 'story') return;
+      const dx = e.changedTouches[0].clientX - swipeX;
+      if (Math.abs(dx) > 50) dx < 0 ? nextSlide() : prevSlide();
+    });
+
+    // === PROPOSAL ===
+    const yesCvs = document.getElementById('yes-canvas');
+    const yCtx = yesCvs.getContext('2d');
+    let yParts = [];
+
+    function sayYes() {
+      document.getElementById('yes-overlay').classList.add('show');
+      yesCvs.width = window.innerWidth; yesCvs.height = window.innerHeight;
+      for (let i = 0; i < 200; i++) {
+        yParts.push({
+          x: window.innerWidth/2 + (Math.random()-0.5)*100,
+          y: window.innerHeight/2,
+          vx: (Math.random()-0.5)*10,
+          vy: -Math.random()*10-3,
+          size: Math.random()*20+6,
+          color: COLS[Math.floor(Math.random()*COLS.length)],
+          opacity: 1, life: 1, decay: Math.random()*0.01+0.005,
+          type: Math.random()>0.5?'heart':'circle'
+        });
+      }
+      animateYes();
+    }
+
+    function animateYes() {
+      yCtx.clearRect(0,0,yesCvs.width,yesCvs.height);
+      yParts = yParts.filter(p=>p.life>0);
+      yParts.forEach(p => {
+        p.x+=p.vx; p.y+=p.vy; p.vy+=0.08;
+        p.life-=p.decay; p.opacity=p.life;
+        if (p.type==='heart') drawH(yCtx,p.x-p.size/2,p.y-p.size/2,p.size,p.color,p.opacity);
+        else { yCtx.save();yCtx.globalAlpha=p.opacity;yCtx.fillStyle=p.color;yCtx.beginPath();yCtx.arc(p.x,p.y,p.size/2,0,Math.PI*2);yCtx.fill();yCtx.restore(); }
+      });
+      if (yParts.length>0) requestAnimationFrame(animateYes);
+    }
+
+    function closeYes() { document.getElementById('yes-overlay').classList.remove('show'); }
+
+    // === THEME ===
+    let dayMode = false;
+    function toggleTheme() {
+      dayMode = !dayMode;
+      document.body.classList.toggle('day-mode', dayMode);
+      document.querySelector('.theme-btn').textContent = dayMode ? '🌙' : '🌟';
+    }
+
+    // === EASTER EGG ===
+    function showSecret() { document.getElementById('secret-msg').classList.add('show'); }
+    function closeSecret() { document.getElementById('secret-msg').classList.remove('show'); }
+
+    // === HAMSTER ===
+    let hamsterShown = false;
+    setTimeout(() => {
+      if (!hamsterShown) {
+        document.getElementById('hamster-surprise').classList.add('pop-up');
+        hamsterShown = true;
+        setTimeout(() => { document.getElementById('hamster-surprise').classList.remove('pop-up'); }, 4000);
+      }
+    }, 8000);
+
+    setInterval(() => {
+      if (Math.random() > 0.7) {
+        document.getElementById('hamster-surprise').classList.add('pop-up');
+        setTimeout(() => document.getElementById('hamster-surprise').classList.remove('pop-up'), 3000);
+      }
+    }, 20000);
+
+    function hamsterClick() {
+      spawnTouchHearts(
+        document.getElementById('hamster-surprise').getBoundingClientRect().left + 20,
+        document.getElementById('hamster-surprise').getBoundingClientRect().top + 20,
+        15
+      );
+      document.getElementById('hamster-surprise').classList.remove('pop-up');
+    }
+
+    // === SCROLL FADE INS ===
+    function initFadeIns() {
+      setTimeout(() => {
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+          el.classList.add('visible');
+        });
+      }, 200);
+    }
+    initFadeIns();
+
+    // === RESPONSIVE STORY TRACK WIDTH ===
+    window.addEventListener('resize', () => {
+      if (storyInit) goSlide(currentSlide);
+    });
+  </script>
+</body>
+</html>
